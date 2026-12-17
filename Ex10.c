@@ -1,0 +1,34 @@
+#include <stdio.h>
+int main()
+{
+ char name[30];
+ int number, units;
+ float bill;
+ printf("Enter Customer Name: ");
+ scanf(" %[^\n]", name);
+ printf("Enter Customer Number: ");
+ scanf("%d", &number);
+ printf("Enter Units Consumed: ");
+ scanf("%d", &units);
+ if (units < 0)
+ {
+ printf("Invalid Units");
+ return 0;
+ }
+ if (units <= 100)
+ bill = units * 1.50;
+ else if (units <= 200)
+ bill = 100 * 1.50 + (units - 100) * 2.50;
+ else if (units <= 300)
+ bill = 100 * 1.50 + 100 * 2.50
+ + (units - 200) * 4.00;
+ else
+ bill = 100 * 1.50 + 100 * 2.50
+ + 100 * 4.00 + (units - 300) * 6.00;
+ printf("\\n--- ELECTRICITY BILL ---\\n");
+ printf("Customer Name: %s\\n", name);
+ printf("Customer Number: %d\\n", number);
+ printf("Units Consumed: %d\\n", units);
+ printf("Total Bill: Rs. %.2f\\n", bill);
+ return 0;
+}
